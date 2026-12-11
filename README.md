@@ -1,2 +1,34 @@
-# gfe-login-fix
+gfe-login-fix
+
 修复 3.18.X GeForce Experience 内嵌 Chromium 67 因缺少现代 JS API (如 globalThis , queueMicrotask )导致登录页白屏的问题
+本地启动 HTTPS 反代并通过 hosts 将 login.nvgs.nvidia.cn / login.nvgs.nvidia.com 指向 127.0.0.1,原样转发登录流量至 NVIDIA 官方服务器,仅在 text/html 响应中注入 shim.js 补齐缺失接口
+ gfe-login-fix.exe 自带运行环境,不用装 Node.js,注意 gfe-login-fix_amd64.exe & shim.js 要放在同一个文件夹里用
+
+如何使用?
+
+右键 gfe-login-fix_amd64.exe 选择 以管理员身份运行 
+选 1 安装 安装 gfe-login-fix 相关内容,需要 Administrator 权限
+选 2 启动代理 登录 gfeorce Exprience 之前启动,登录完之后关闭
+选 3 自检 检查有没有装好
+选 4 卸载 把与 gfe-login-fix 的相关内容删除,需要 Administrator 权限
+选 0 退出 退出工具
+安装会生成一个自签证书并加入系统信任 写入 hosts(会先备份一份 hosts.gfe-login-fix.bak) 再建一个开机自启的计划任务 装完以后代理开机自己就跑起来 平时不用管
+
+如何编译?
+
+ main.js 是主程序 shim.js 是注入用的补丁脚本 去 https://bun.sh 下载安装 Bun 装完在这个文件夹打开 cmd 输入 bun build main.js --compile --outfile gfe-login-fix_amd64.exe ，这样就会生成新的 gfe-login-fix_amd64.exe 
+ shim.js 不用编译,和 gfe-login-fix_amd64.exe 在同目录下即可
+
+有无注意事项?
+
+代理软件规则: Clash / v2rayN 等的 TUN / Fake-IP 模式可能劫持登录域名或返回 198.18.X.X ,需将 *.nvgs.nvidia.cn / *.nvidia.com 设为直连,或登录时暂时关闭 TUN
+443 端口冲突: 本地反代需占用 443 端口, 若启动报错请排查占用 443 的程序
+ HTML 注入位置与编码: shim.js 须放在 <meta charset> 之后,且上游请求禁用压缩(accept-encoding: identity),避免挤出编码探测窗口导致乱码
+ Host 头不可丢:转发必须保留原始 Host 头,否则 CDN 会返回 403 
+安全边界:仅改写 text/html 的 shim.js 注入部分,凭据直达 NVIDIA 官方服务器;证书仅覆盖上述两个域名并限本机使用
+
+有无成功先例?
+
+已验证: gfeorce Experience 3.18.0.94(简体中文, login.nvgs.nvidia.cn) + GeForce GTX 770M 3GB / Windows 10 22H2 AMD64;理论适用内嵌 Chromium < 71 的 3.16~3.19 版本
+
+作者: GOBYFOX1225 作者B站: https://bilibili.com/space/1044391482 
