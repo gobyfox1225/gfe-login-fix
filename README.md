@@ -1,4 +1,4 @@
-##gfe-login-fix
+gfe-login-fix
 
 修复 3.18.X GeForce Experience 内嵌 Chromium 67 因缺少现代 JS API (如 globalThis , queueMicrotask )导致登录页白屏的问题
 本地启动 HTTPS 反代并通过 hosts 将 login.nvgs.nvidia.cn / login.nvgs.nvidia.com 指向 127.0.0.1,原样转发登录流量至 NVIDIA 官方服务器,仅在 text/html 响应中注入 shim.js 补齐缺失接口
