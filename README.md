@@ -69,4 +69,4 @@ Host 头不可丢:转发必须保留原始 Host 头,否则 CDN 会返回 403
 
 已验证:GeForce Experience 3.18.0.94(简体中文,login.nvgs.nvidia.cn) + GeForce GTX 770M 3GB / Windows 10 22H2 AMD64;理论适用内嵌 Chromium < 71 的 3.16~3.19 版本
 
-## 作者:GOBYFOX1225 作者B站: https://bilibili.com/space/1044391482
+## 作者:GOBYFOX1225 作者联系方式 : gobyfox1225@outlook.com 作者B站: https://bilibili.com/space/1044391482 工具演示视频 : https://bilibili.com/video/BV1U5ywz2Egv
